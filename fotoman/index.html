@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+<link rel="icon" href="images/favicon.ico" type="image/x-icon">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FOTOMAN Elche | Más de medio siglo cuidando de tus recuerdos</title>
+  <meta name="description" content="En FOTOMAN llevamos más de cincuenta años imprimiendo en papel calidad fotográfica imagenes y momentos de nuestros clientes, además de impresión digital, revelado analógico, regalos personalizados y digitalización de cintas de vídeo." />
+
+  <!-- Tipografías Editoriales -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            fotoman: {
+              red: '#D9231B',
+              redDark: '#B51B14',
+              redSoft: '#FDF2F2',
+              ink: '#161616',
+              charcoal: '#262626',
+              muted: '#5C5852',
+              ivory: '#FAF9F6',
+              stone: '#F2EFE9',
+              border: '#E6E2DA',
+            }
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            'editorial': '0 22px 50px -15px rgba(22, 22, 22, 0.08)',
+            'card': '0 10px 28px -10px rgba(22, 22, 22, 0.06)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #FFFFFF;
+      color: #161616;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .photo-mat {
+      background: #FFFFFF;
+      padding: 14px;
+      border: 1px solid #E6E2DA;
+      box-shadow: 0 24px 60px -18px rgba(22, 22, 22, 0.12);
+    }
+
+    .nav-link {
+      position: relative;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 0;
+      height: 1.5px;
+      background-color: #D9231B;
+      transition: width 0.25s ease;
+    }
+    .nav-link:hover::after {
+      width: 100%;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-fotoman-red selection:text-white">
+
+  <!-- =====================================================================
+       1. BARRA DE NAVEGACIÓN ÚNICA Y SIN DUPLICIDADES
+  ====================================================================== -->
+  <header class="fixed top-0 inset-x-0 z-50 bg-white/95 backdrop-blur-md border-b border-fotoman-border/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+      <div class="flex items-center justify-between h-20">
+
+        <!-- Logotipo oficial FOTOMAN (images/logo-fotoman.png con fallback SVG fiel) -->
+        <a href="#inicio" class="flex items-center gap-3 group focus:outline-none" aria-label="FOTOMAN Elche Inicio">
+          <img
+            src="images/logo-fotoman.png"
+            alt="Logotipo FOTOMAN Elche"
+            class="h-12 sm:h-14 w-auto object-contain transition-transform duration-300 group-hover:scale-[1.02]"
+            onerror="this.style.display='none'; document.getElementById('fotoman-svg-logo').style.display='block';"
+          />
+          <div id="fotoman-svg-logo" style="display: none;" class="transition-transform duration-300 group-hover:scale-[1.02]">
+            <svg width="185" height="54" viewBox="0 0 390 116" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="FOTOMAN">
+              <!-- Pajarito posado sobre el frontal -->
+              <path d="M167 16C169 13 172 11 174 8C173 11 172 14 171 16C174 13 176 9 178 6C177 10 176 13 175 16C178 14 180 11 182 8C180 12 179 15 178 17C180 17 182 18 183 19L186 20L183 21C182 23 179 25 176 25L177 28H174L174 25C171 25 168 24 166 24L161 26L163 23L160 23L165 21C166 19 166 17 167 16Z" fill="#D9231B"/>
+              <!-- Cuerpo cámara de fuelle antigua -->
+              <rect x="193" y="21" width="14" height="32" fill="#D9231B"/>
+              <rect x="196" y="19" width="6" height="2" fill="#D9231B"/>
+              <!-- Fuelle -->
+              <polygon points="178,29 192,22 192,52 178,45" fill="#D9231B"/>
+              <line x1="181" y1="27" x2="181" y2="47" stroke="#FFFFFF" stroke-width="1.2"/>
+              <line x1="184" y1="25" x2="184" y2="49" stroke="#FFFFFF" stroke-width="1.2"/>
+              <line x1="187" y1="24" x2="187" y2="50" stroke="#FFFFFF" stroke-width="1.2"/>
+              <line x1="190" y1="23" x2="190" y2="51" stroke="#FFFFFF" stroke-width="1.2"/>
+              <!-- Objetivo -->
+              <rect x="174" y="27" width="3" height="20" fill="#D9231B"/>
+              <rect x="171" y="31" width="2.5" height="12" fill="#D9231B"/>
+              <rect x="169" y="33" width="2" height="8" fill="#D9231B"/>
+              <!-- Riel y base -->
+              <rect x="161" y="51" width="14" height="2.5" fill="#D9231B"/>
+              <circle cx="175.5" cy="52" r="3" stroke="#D9231B" stroke-width="1.8" fill="#FFFFFF"/>
+              <rect x="174" y="55.5" width="25" height="2.5" fill="#D9231B"/>
+              <!-- Trípode -->
+              <rect x="183.5" y="59" width="6" height="24" fill="#D9231B"/>
+              <polygon points="183,61 174,83 180,84 184,65" fill="#D9231B"/>
+              <polygon points="190,61 199,83 193,84 189,65" fill="#D9231B"/>
+              <line x1="176" y1="84" x2="165" y2="111" stroke="#D9231B" stroke-width="2.2"/>
+              <line x1="197" y1="84" x2="208" y2="111" stroke="#D9231B" stroke-width="2.2"/>
+              <line x1="186.5" y1="83" x2="186.5" y2="112" stroke="#D9231B" stroke-width="2.2"/>
+              <!-- Texto FOTOMAN -->
+              <text x="12" y="111" fill="#D9231B" font-family="'Cormorant Garamond', Georgia, serif" font-weight="700" font-size="54" letter-spacing="5">FOTOMAN</text>
+            </svg>
+          </div>
+        </a>
+
+        <!-- 4 Enlaces Directos Únicos (Desktop) -->
+        <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-fotoman-ink" aria-label="Navegación principal">
+          <a href="#inicio" class="nav-link py-1 inline-flex items-center gap-2 hover:text-fotoman-red transition-colors">
+            <svg class="w-4 h-4 text-fotoman-red" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5M5 9.5V19a1 1 0 001 1h12a1 1 0 001-1V9.5" />
+            </svg>
+            Inicio
+          </a>
+          <a href="#servicios" class="nav-link py-1 inline-flex items-center gap-2 hover:text-fotoman-red transition-colors">
+            <svg class="w-4 h-4 text-fotoman-red" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6.827 6.175A2.31 2.31 0 015.186 7.23c-.38.054-.757.112-1.134.175C2.999 7.58 2.25 8.507 2.25 9.574V18a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9.574c0-1.067-.75-1.994-1.802-2.169a47.865 47.865 0 00-1.134-.175 2.31 2.31 0 01-1.64-1.055l-.822-1.316a2.192 2.192 0 00-1.736-1.039 48.774 48.774 0 00-5.232 0 2.192 2.192 0 00-1.736 1.039l-.821 1.316z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 12.75a4.5 4.5 0 11-9 0 4.5 4.5 0 019 0z" />
+            </svg>
+            Servicios
+          </a>
+          <a href="#productos" class="nav-link py-1 inline-flex items-center gap-2 hover:text-fotoman-red transition-colors">
+            <svg class="w-4 h-4 text-fotoman-red" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 11.25v8.25a1.5 1.5 0 01-1.5 1.5H5.25a1.5 1.5 0 01-1.5-1.5v-8.25M12 4.875A2.625 2.625 0 109.375 7.5H12m0-2.625V7.5m0-2.625A2.625 2.625 0 1114.625 7.5H12m0 0V21m-8.625-9.75h18c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125h-18c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125z" />
+            </svg>
+            Productos
+          </a>
+          <a href="#ubicacion" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-fotoman-red hover:bg-fotoman-redDark text-white text-sm font-semibold transition-all duration-300 shadow-xs">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+            </svg>
+            Dónde estamos
+          </a>
+        </nav>
+
+        <!-- Botón Menú Móvil -->
+        <button id="mobile-menu-btn" type="button" aria-label="Abrir menú" class="md:hidden p-2.5 rounded-xl border border-fotoman-border text-fotoman-ink hover:bg-fotoman-ivory transition-colors">
+          <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+          </svg>
+          <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menú Móvil (Los mismos 4 enlaces exactos, sin listas repetidas) -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-fotoman-border px-6 py-5 shadow-xl">
+      <nav class="flex flex-col gap-3 text-base font-medium text-fotoman-ink" aria-label="Navegación móvil">
+        <a href="#inicio" class="mobile-nav-link py-2 inline-flex items-center gap-3 hover:text-fotoman-red">
+          <svg class="w-5 h-5 text-fotoman-red" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5M5 9.5V19a1 1 0 001 1h12a1 1 0 001-1V9.5" />
+          </svg>
+          Inicio
+        </a>
+        <a href="#servicios" class="mobile-nav-link py-2 inline-flex items-center gap-3 hover:text-fotoman-red">
+          <svg class="w-5 h-5 text-fotoman-red" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6.827 6.175A2.31 2.31 0 015.186 7.23c-.38.054-.757.112-1.134.175C2.999 7.58 2.25 8.507 2.25 9.574V18a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9.574c0-1.067-.75-1.994-1.802-2.169a47.865 47.865 0 00-1.134-.175 2.31 2.31 0 01-1.64-1.055l-.822-1.316a2.192 2.192 0 00-1.736-1.039 48.774 48.774 0 00-5.232 0 2.192 2.192 0 00-1.736 1.039l-.821 1.316z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 12.75a4.5 4.5 0 11-9 0 4.5 4.5 0 019 0z" />
+          </svg>
+          Servicios
+        </a>
+        <a href="#productos" class="mobile-nav-link py-2 inline-flex items-center gap-3 hover:text-fotoman-red">
+          <svg class="w-5 h-5 text-fotoman-red" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 11.25v8.25a1.5 1.5 0 01-1.5 1.5H5.25a1.5 1.5 0 01-1.5-1.5v-8.25M12 4.875A2.625 2.625 0 109.375 7.5H12m0-2.625V7.5m0-2.625A2.625 2.625 0 1114.625 7.5H12m0 0V21m-8.625-9.75h18c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125h-18c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125z" />
+          </svg>
+          Productos
+        </a>
+        <a href="#ubicacion" class="mobile-nav-link mt-2 inline-flex justify-center items-center gap-2 px-5 py-3 rounded-full bg-fotoman-red text-white text-sm font-semibold">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+          </svg>
+          Dónde estamos
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       2. HERO EDITORIAL CON EL TEXTO COMPLETO RESCATADO DE FOTOMANELX.ES
+  ====================================================================== -->
+  <section id="inicio" class="relative pt-28 pb-20 lg:pt-36 lg:pb-28 bg-fotoman-ivory border-b border-fotoman-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+      <div class="grid lg:grid-cols-12 gap-12 lg:gap-14 items-center">
+
+        <!-- Columna de Texto Principal -->
+        <div class="lg:col-span-7 space-y-6">
+		
+			<!--
+          <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white border border-fotoman-border shadow-2xs">
+           
+
+			<svg class="w-4 h-4 text-fotoman-red" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+			
+            <span class="text-xs font-semibold uppercase tracking-[0.18em] text-fotoman-charcoal">Más de medio siglo de tradición fotográfica</span>
+						
+		  </div>
+		  -->
+
+          <h1 class="font-serif text-4xl sm:text-5xl lg:text-[40px] font-semibold leading-[1.08] tracking-tight text-fotoman-ink">
+            Tu vida en imágenes,<span class="italic text-fotoman-red font-normal"> tu historia en papel.</span>
+          </h1>
+
+          <!-- Texto íntegro rescatado de fotomanelx.es con tipografía de alta legibilidad -->
+          <div class="space-y-4 text-base sm:text-[17px] text-fotoman-muted leading-relaxed max-w-2xl">
+            <p>
+              En <strong class="font-semibold text-fotoman-ink">FOTOMAN</strong> llevamos medio siglo cuidando de tus recuerdos, imprimiéndolos en <strong class="font-medium text-fotoman-ink">papel calidad fotográfica</strong> y usando la más avanzada tecnología en impresión y revelado.
+            </p>
+            <p>
+              También personalizamos con tus fotos toda serie de regalos: <strong class="font-medium text-fotoman-ink">tazas, camisetas, carteras, cojines, bolsas, etc.</strong>, y disponemos de una gran variedad de portafotos y marcos con la mejor relación calidad-precio.
+            </p>
+            <p>
+              Y si tienes viejas cintas de vídeo, tráelas y te las digitalizamos. <span class="text-fotoman-ink font-medium">Para que siempre tengas a mano tus recuerdos.</span>
+            </p>
+          </div>
+
+          <!-- Botones de acción -->
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <a href="#servicios" class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-fotoman-ink hover:bg-fotoman-red text-white text-sm font-semibold transition-all duration-300 shadow-card">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6.827 6.175A2.31 2.31 0 015.186 7.23c-.38.054-.757.112-1.134.175C2.999 7.58 2.25 8.507 2.25 9.574V18a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9.574c0-1.067-.75-1.994-1.802-2.169a47.865 47.865 0 00-1.134-.175 2.31 2.31 0 01-1.64-1.055l-.822-1.316a2.192 2.192 0 00-1.736-1.039 48.774 48.774 0 00-5.232 0 2.192 2.192 0 00-1.736 1.039l-.821 1.316z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 12.75a4.5 4.5 0 11-9 0 4.5 4.5 0 019 0z" />
+              </svg>
+              Nuestros Servicios
+            </a>
+            <a href="#productos" class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-white hover:bg-fotoman-stone text-fotoman-ink border border-fotoman-border text-sm font-semibold transition-all duration-300">
+              <svg class="w-4 h-4 text-fotoman-red" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 11.25v8.25a1.5 1.5 0 01-1.5 1.5H5.25a1.5 1.5 0 01-1.5-1.5v-8.25M12 4.875A2.625 2.625 0 109.375 7.5H12m0-2.625V7.5m0-2.625A2.625 2.625 0 1114.625 7.5H12m0 0V21m-8.625-9.75h18c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125h-18c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125z" />
+              </svg>
+              Nuestros Productos
+            </a>
+          </div>
+        </div>
+
+        <!-- Columna Visual (images/fotoman.mp4 con paspartú fotográfico y fallback elegante) -->
+        <div class="lg:col-span-5">
+          <div class="max-w-md mx-auto lg:max-w-none">
+            <div class="photo-mat rounded-2xl overflow-hidden">
+  <div class="w-full min-h-[300px] flex items-center justify-center rounded-xl overflow-hidden bg-fotoman-stone relative">
+    <video
+        class="w-auto h-auto max-w-full max-h-[75vh] object-contain"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="metadata"
+    >
+        <source src="images/fotoman.mp4" type="video/mp4">
+        Tu navegador no puede reproducir este vídeo.
+    </video>
+  </div>
+
+  <div class="pt-3.5 pb-1 px-2 flex items-center justify-between text-xs text-fotoman-muted">
+    <span class="font-serif italic text-base text-fotoman-ink">Medio siglo cuidando de</span>
+    <span class="uppercase tracking-widest text-[10px] font-bold text-fotoman-red">Tus recuerdos.</span>
+  </div>
+</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       3. NUESTROS SERVICIOS (7 ENTRADAS ÚNICAS CON ICONO SVG + FOTO OPCIONAL)
+  ====================================================================== -->
+  <section id="servicios" class="py-20 lg:py-28 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+
+      <!-- Cabecera de Sección con Icono -->
+      <div class="max-w-2xl mb-14 reveal">
+        <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-fotoman-red mb-2.5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6.827 6.175A2.31 2.31 0 015.186 7.23c-.38.054-.757.112-1.134.175C2.999 7.58 2.25 8.507 2.25 9.574V18a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9.574c0-1.067-.75-1.994-1.802-2.169a47.865 47.865 0 00-1.134-.175 2.31 2.31 0 01-1.64-1.055l-.822-1.316a2.192 2.192 0 00-1.736-1.039 48.774 48.774 0 00-5.232 0 2.192 2.192 0 00-1.736 1.039l-.821 1.316z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 12.75a4.5 4.5 0 11-9 0 4.5 4.5 0 019 0z" />
+          </svg>
+          Protegiendo recuerdos
+        </div>
+        <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-fotoman-ink">
+          Nuestros Servicios
+        </h2>
+        <p class="text-fotoman-muted text-base mt-3 leading-relaxed">
+          Tecnología avanzada de impresión, laboratorio analógico tradicional y digitalización para conservar cada momento.
+        </p>
+      </div>
+
+      <!-- Cuadrícula de los 7 Servicios (Una única entrada por servicio) -->
+      <div id="services-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       4. NUESTROS PRODUCTOS (6 ENTRADAS ÚNICAS CON ICONO SVG + FOTO OPCIONAL)
+  ====================================================================== -->
+  <section id="productos" class="py-20 lg:py-28 bg-fotoman-ivory border-y border-fotoman-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+
+      <!-- Cabecera de Sección con Icono -->
+      <div class="max-w-2xl mb-14 reveal">
+        <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-fotoman-red mb-2.5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 11.25v8.25a1.5 1.5 0 01-1.5 1.5H5.25a1.5 1.5 0 01-1.5-1.5v-8.25M12 4.875A2.625 2.625 0 109.375 7.5H12m0-2.625V7.5m0-2.625A2.625 2.625 0 1114.625 7.5H12m0 0V21m-8.625-9.75h18c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125h-18c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125z" />
+          </svg>
+          Catálogo en Tienda
+        </div>
+        <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-fotoman-ink">
+          Nuestros Productos
+        </h2>
+        <p class="text-fotoman-muted text-base mt-3 leading-relaxed">
+          Cámaras, fotografía analógica, regalos personalizados y una amplia exposición de álbumes, marcos y portafotos.
+        </p>
+      </div>
+
+      <!-- Cuadrícula de los 6 Productos (Una única entrada por categoría) -->
+      <div id="products-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       5. DÓNDE ESTAMOS (BLOQUE EDITORIAL ÚNICO + ACCESO RÁPIDO)
+  ====================================================================== -->
+  <section id="ubicacion" class="py-20 lg:py-28 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+
+      <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+
+        <!-- Datos de Tienda y Mapa en Elche -->
+        <div class="lg:col-span-6 space-y-6 reveal">
+          <div>
+            <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-fotoman-red mb-2.5">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+              </svg>
+              Visítanos en Elche
+            </div>
+            <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-fotoman-ink">
+              Dónde estamos
+            </h2>
+            <p class="text-fotoman-muted text-base mt-3 leading-relaxed">
+              Te atendemos personalmente en nuestras tiendas de Elche para ayudarte con tus impresiones, carretes analógicos, cintas de vídeo o regalos personalizados.
+            </p>
+          </div>
+
+          <div class="bg-fotoman-ivory rounded-3xl border border-fotoman-border p-6 sm:p-8 space-y-5">
+            <div class="flex items-start gap-4">
+              <div class="w-10 h-10 rounded-xl bg-white border border-fotoman-border text-fotoman-red flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-sm font-bold text-fotoman-ink">FOTOMAN · Elche (Alicante)</h3>
+                <p class="text-sm text-fotoman-muted mt-1">Elige entre nuestras tiendas</p>
+                <a href="https://maps.google.com/?q=Fotoman+Elche" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-semibold text-fotoman-red hover:underline mt-2">
+				 Pg. Nit de l'Albà, 29 - Abrir Google Maps ↗
+                </a>
+				<a href="https://maps.app.goo.gl/J4xFTvnKt3vQLaYWA" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-semibold text-fotoman-red hover:underline mt-2">
+                 Calle Jorge Juan, 3 - Abrir en Google Maps ↗
+			   </a>
+			  </div>
+            </div>
+
+            <div class="border-t border-fotoman-border pt-5 flex items-start gap-4">
+              <div class="w-10 h-10 rounded-xl bg-white border border-fotoman-border text-fotoman-red flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-sm font-bold text-fotoman-ink">Horario Comercial</h3>
+                <p class="text-sm text-fotoman-muted mt-1">Lunes a Viernes: 09:30 – 13:30 · 17:00 – 20:30</p>
+                <p class="text-sm text-fotoman-muted">Sábados: 10:00 – 13:30</p>
+              </div>
+            </div>
+          </div>
+
+<!--
+          <div class="rounded-3xl overflow-hidden border border-fotoman-border shadow-card bg-fotoman-ivory h-64">
+		  <!--
+            <iframe
+              title="Mapa ubicación FOTOMAN Elche"
+              src="https://www.openstreetmap.org/export/embed.html?bbox=-0.7150%2C38.2550%2C-0.6800%2C38.2750&amp;layer=mapnik&amp;marker=38.2655%2C-0.6985"
+              class="w-full h-full border-0"
+              loading="lazy"
+            ></iframe>
+			
+            </div>
+			-->
+
+			
+        </div>
+
+        <!-- Formulario Único de Consulta / Encargo -->
+        <div class="lg:col-span-6 reveal">
+          <div class="bg-fotoman-ivory rounded-3xl border border-fotoman-border p-7 sm:p-10 shadow-editorial">
+            <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-fotoman-red">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+               <!-- <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
+               -->
+			 
+			   </svg>
+			</div>
+   <!--        
+		   <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-fotoman-ink mt-2">
+              Escríbenos tu consulta
+            </h3>
+            <p class="text-sm text-fotoman-muted mt-2 mb-7">
+              Resolvemos tus dudas sobre revelados, restauración de fotos antiguas, digitalización de cintas o regalos personalizados.
+            </p>
+-->
+            <form id="contact-form" class="space-y-5" novalidate>
+<!--  
+  <div class="grid sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="nombre" class="block text-xs font-semibold uppercase tracking-wider text-fotoman-charcoal mb-2">Nombre *</label>
+                  <input type="text" id="nombre" name="nombre" required placeholder="Tu nombre"
+                    class="w-full px-4 py-3 rounded-xl bg-white border border-fotoman-border text-sm text-fotoman-ink focus:outline-none focus:border-fotoman-red transition-colors" />
+                </div>
+                <div>
+                  <label for="contacto" class="block text-xs font-semibold uppercase tracking-wider text-fotoman-charcoal mb-2">Teléfono o Email *</label>
+                  <input type="text" id="contacto" name="contacto" required placeholder="600 000 000 / correo@ejemplo.com"
+                    class="w-full px-4 py-3 rounded-xl bg-white border border-fotoman-border text-sm text-fotoman-ink focus:outline-none focus:border-fotoman-red transition-colors" />
+                </div>
+              </div>
+<!--
+              <div>
+                <label for="mensaje" class="block text-xs font-semibold uppercase tracking-wider text-fotoman-charcoal mb-2">¿Qué necesitas? *</label>
+                <textarea id="mensaje" name="mensaje" rows="4" required placeholder="Cuéntanos qué servicio o producto te interesa..."
+                  class="w-full px-4 py-3 rounded-xl bg-white border border-fotoman-border text-sm text-fotoman-ink focus:outline-none focus:border-fotoman-red transition-colors resize-none"></textarea>
+             </div>
+-->
+			  
+			  <div class="text-center text-lg-start">
+      <div class="container d-flex justify-content-center py-5"><center>
+        <a href="https://www.instagram.com/fotomanelx/"><img src="./images/qr.jpg" class="img-fluid" width="300px"></a>
+      </center></div>
+			</div>
+
+<!--
+              <button type="submit"
+                class="w-full py-3.5 px-6 rounded-full bg-fotoman-red hover:bg-fotoman-redDark text-white text-sm font-semibold tracking-wide inline-flex items-center justify-center gap-2 transition-all duration-300 shadow-xs">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M6 12L3.269 3.126A59.768 59.768 0 0121.485 12 59.77 59.77 0 013.27 20.876L5.999 12zm0 0h7.5" />
+                </svg>
+                Enviar consulta
+              </button>
+-->
+              <div id="form-feedback" class="hidden rounded-2xl p-4 text-sm" role="status"></div>
+            </form>
+          </div>
+        </div>
+
+      </div>
+    </div>
+	
+  </section>
+
+  <!-- =====================================================================
+       6. FOOTER MINIMALISTA (SIN REPETIR LISTADOS NI CATÁLOGOS)
+  ====================================================================== -->
+  <footer class="bg-fotoman-ink text-white py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6 pb-8 border-b border-white/15">
+        <div class="flex items-center gap-4">
+          <span class="font-serif text-2xl font-bold tracking-widest text-fotoman-red bg-white px-3.5 py-1.5 rounded-lg">FOTOMAN</span>
+          <span class="text-sm text-white/75">Elche · Más de medio siglo cuidando de tus recuerdos</span>
+        </div>
+
+        <nav class="flex flex-wrap items-center justify-center gap-6 text-xs font-medium text-white/75" aria-label="Enlaces pie de página">
+          <a href="#inicio" class="hover:text-white transition-colors">Inicio</a>
+          <a href="#servicios" class="hover:text-white transition-colors">Servicios</a>
+          <a href="#productos" class="hover:text-white transition-colors">Productos</a>
+          <a href="#ubicacion" class="hover:text-white transition-colors">Dónde estamos</a>
+        </nav>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-white/50">
+        <p>© <span id="current-year"></span> FOTOMAN Elche (fotomanelx.es). Todos los derechos reservados.</p>
+        <p>Elche · Alicante</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       JAVASCRIPT INTEGRADO: ICONOS VECTORIALES FINOS + DATOS ÚNICOS + FALLBACKS
+  ====================================================================== -->
+  <script>
+    // Colección de iconos SVG fine-line (estilo Lucide / Phosphor, stroke 1.75)
+    const svgIcons = {
+      print: '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6.72 13.829c-.24.03-.48.062-.72.096m.72-.096a42.415 42.415 0 0110.56 0m-10.56 0L6.34 18m10.94-4.171c.24.03.48.062.72.096m-.72-.096L17.66 18m0 0l.229 2.523a1.125 1.125 0 01-1.12 1.227H7.231c-.662 0-1.18-.568-1.12-1.227L6.34 18m11.318 0h1.091A2.25 2.25 0 0021 15.75V9.456c0-1.081-.768-2.015-1.837-2.175a48.055 48.055 0 00-1.913-.247M6.34 18H5.25A2.25 2.25 0 013 15.75V9.456c0-1.081.768-2.015 1.837-2.175a48.041 48.041 0 011.913-.247m10.5 0a48.536 48.536 0 00-10.5 0m10.5 0V3.375c0-.621-.504-1.125-1.125-1.125h-8.25c-.621 0-1.125.504-1.125 1.125v3.659M18 10.5h.008v.008H18V10.5zm-3 0h.008v.008H15V10.5z"/></svg>',
+      copy: '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 17.25v3.375c0 .621-.504 1.125-1.125 1.125h-9.75a1.125 1.125 0 01-1.125-1.125V7.875c0-.621.504-1.125 1.125-1.125H6.75a9.06 9.06 0 011.5.124m7.5 10.376h3.375c.621 0 1.125-.504 1.125-1.125V11.25c0-4.46-3.243-8.161-7.5-8.876a9.06 9.06 0 00-1.5-.124H9.375c-.621 0-1.125.504-1.125 1.125v3.5m7.5 10.375H9.375a1.125 1.125 0 01-1.125-1.125v-9.25m12 6.625v-1.875a3.375 3.375 0 00-3.375-3.375h-1.5a1.125 1.125 0 01-1.125-1.125v-1.5a3.375 3.375 0 00-3.375-3.375H9.75"/></svg>',
+      idCard: '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 9h3.75M15 12h3.75M15 15h3.75M4.5 19.5h15a2.25 2.25 0 002.25-2.25V6.75A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25v10.5A2.25 2.25 0 004.5 19.5zm6-10.125a1.875 1.875 0 11-3.75 0 1.875 1.875 0 013.75 0zm1.294 6.336a6.721 6.721 0 01-3.17.789 6.721 6.721 0 01-3.168-.789 3.376 3.376 0 016.338 0z"/></svg>',
+      film: '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.375 19.5h17.25m-17.25 0a1.125 1.125 0 01-1.125-1.125M3.375 19.5h1.5C5.496 19.5 6 18.996 6 18.375m-3.75 0V5.625m0 12.75v-1.5c0-.621.504-1.125 1.125-1.125m18.375 2.625V5.625m0 12.75c0 .621-.504 1.125-1.125 1.125m1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125m0 3.75h-1.5A1.125 1.125 0 0118 18.375M20.625 4.5H3.375m17.25 0c.621 0 1.125.504 1.125 1.125M20.625 4.5h-1.5C18.504 4.5 18 5.004 18 5.625m3.75 0v1.5c0 .621-.504 1.125-1.125 1.125M3.375 4.5c-.621 0-1.125.504-1.125 1.125M3.375 4.5h1.5C5.496 4.5 6 5.004 6 5.625m-3.75 0v1.5c0 .621.504 1.125 1.125 1.125m0 0h1.5m-1.5 0c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125m1.5-3.75C5.496 8.25 6 7.746 6 7.125v-1.5M4.875 8.25H6m12 0h1.5m-1.5 0c.621 0 1.125.504 1.125 1.125v1.5c0 .621-.504 1.125-1.125 1.125m1.5-3.75c-.621 0-1.125-.504-1.125-1.125v-1.5m1.125 1.125H18m-12 0h12m-12 0v9m12-9v9"/></svg>',
+      sparkles: '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456zM16.894 20.567L16.5 21.75l-.394-1.183a2.25 2.25 0 00-1.423-1.423L13.5 18.75l1.183-.394a2.25 2.25 0 001.423-1.423l.394-1.183.394 1.183a2.25 2.25 0 001.423 1.423l1.183.394-1.183.394a2.25 2.25 0 00-1.423 1.423z"/></svg>',
+      video: '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5l4.72-4.72a.75.75 0 011.28.53v11.38a.75.75 0 01-1.28.53l-4.72-4.72M4.5 18.75h9a2.25 2.25 0 002.25-2.25v-9a2.25 2.25 0 00-2.25-2.25h-9A2.25 2.25 0 002.25 7.5v9a2.25 2.25 0 002.25 2.25z"/></svg>',
+      device: '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 1.5H8.25A2.25 2.25 0 006 3.75v16.5a2.25 2.25 0 002.25 2.25h7.5A2.25 2.25 0 0018 20.25V3.75a2.25 2.25 0 00-2.25-2.25H13.5m-3 0V3h3V1.5m-3 0h3m-3 18.75h3"/></svg>',
+      camera: '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6.827 6.175A2.31 2.31 0 015.186 7.23c-.38.054-.757.112-1.134.175C2.999 7.58 2.25 8.507 2.25 9.574V18a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9.574c0-1.067-.75-1.994-1.802-2.169a47.865 47.865 0 00-1.134-.175 2.31 2.31 0 01-1.64-1.055l-.822-1.316a2.192 2.192 0 00-1.736-1.039 48.774 48.774 0 00-5.232 0 2.192 2.192 0 00-1.736 1.039l-.821 1.316z"/><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 12.75a4.5 4.5 0 11-9 0 4.5 4.5 0 019 0z"/></svg>',
+      gift: '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 11.25v8.25a1.5 1.5 0 01-1.5 1.5H5.25a1.5 1.5 0 01-1.5-1.5v-8.25M12 4.875A2.625 2.625 0 109.375 7.5H12m0-2.625V7.5m0-2.625A2.625 2.625 0 1114.625 7.5H12m0 0V21m-8.625-9.75h18c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125h-18c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125z"/></svg>',
+      album: '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"/></svg>',
+      frame: '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5zm10.5-11.25h.008v.008h-.008V8.25zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z"/></svg>',
+      accessories: '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z"/></svg>'
+    };
+
+    // Fallback elegante cuando aún no existe el archivo en images/
+    function renderImageFallback(imgElement, title, subtitle, iconKey = 'camera') {
+      const wrapper = document.createElement('div');
+      wrapper.className = 'w-full h-full flex flex-col items-center justify-center p-6 text-center bg-gradient-to-br from-[#FAF9F6] via-[#F2EFE9] to-[#EAE5DC] text-[#161616] select-none';
+      wrapper.innerHTML = `
+        <div class="w-11 h-11 rounded-2xl bg-white border border-[#E6E2DA] text-[#D9231B] flex items-center justify-center mb-3 shadow-2xs">
+          ${svgIcons[iconKey] || svgIcons.camera}
+        </div>
+        <p class="font-serif text-lg font-semibold text-[#161616] leading-snug">${title}</p>
+        <p class="text-[11px] text-[#5C5852] mt-1 max-w-[230px] leading-tight">${subtitle}</p>
+      `;
+      imgElement.replaceWith(wrapper);
+    }
+
+    // 7 Servicios únicos de FOTOMAN Elche
+    const services = [
+      {
+        title: 'Impresiones',
+        description: 'Imprimimos tus recuerdos en papel calidad fotográfica y usando la más avanzada tecnología en impresión y revelado.',
+        image: 'images/servicio-impresiones.jpg',
+        icon: 'print'
+      },
+      {
+        title: 'Fotocopias',
+        description: 'Servicio ágil de fotocopias e impresión de documentos en blanco y negro y a todo color con alta nitidez.',
+        image: 'images/servicio-fotocopias.jpg',
+        icon: 'copy'
+      },
+      {
+        title: 'Fotos de carnet',
+        description: 'Fotografías oficiales al instante para DNI, pasaporte, carnet de conducir, visados y todo tipo de documentación.',
+        image: 'images/servicio-carnet.jpg',
+        icon: 'idCard'
+      },
+      {
+        title: 'Revelado analógico',
+        description: 'Procesado experto de carretes fotográficos con toda la experiencia de más de medio siglo de oficio en laboratorio.',
+        image: 'images/servicio-analogico.jpg',
+        icon: 'film'
+      },
+      {
+        title: 'Restauración fotográfica',
+        description: 'Devolvemos la vida a fotografías antiguas deterioradas por el tiempo, grietas, manchas o pérdida de color.',
+        image: 'images/servicio-restauracion.jpg',
+        icon: 'sparkles'
+      },
+      {
+        title: 'Digitalización de cintas de vídeo',
+        description: 'Tráenos tus viejas cintas de vídeo (VHS, MiniDV, Hi8...) y te las digitalizamos para que siempre tengas a mano tus recuerdos.',
+        image: 'images/servicio-digitalizacion.jpg',
+        icon: 'video'
+      },
+  
+    ];
+
+    // 6 Productos únicos de FOTOMAN Elche
+    const products = [
+      {
+        title: 'Cámaras',
+        description: 'Selección de cámaras fotográficas compactas, digitales y modelos ideales para capturar cada momento con asesoramiento cercano.',
+        image: 'images/producto-camaras.jpg',
+        icon: 'camera'
+      },
+      {
+        title: 'Fotografía analógica',
+        description: 'Carretes en color y blanco y negro, cámaras reutilizables y desechables para disfrutar del encanto auténtico del carrete.',
+        image: 'images/producto-analogica.jpg',
+        icon: 'film'
+      },
+      {
+        title: 'Regalos personalizados',
+        description: 'Personalizamos con tus fotos toda serie de regalos: tazas, camisetas, carteras, cojines, bolsas y detalles únicos.',
+        image: 'images/producto-regalos.jpg',
+        icon: 'gift'
+      },
+      {
+        title: 'Álbumes',
+        description: 'Álbumes clásicos, de bolsillos o de hojas tradicionales para conservar ordenadas tus colecciones fotográficas.',
+        image: 'images/producto-albumes.jpg',
+        icon: 'album'
+      },
+      {
+        title: 'Marcos y Portafotos',
+        description: 'Gran variedad de portafotos y marcos de diferentes estilos y medidas con la mejor relación calidad-precio.',
+        image: 'images/producto-marcos.jpg',
+        icon: 'frame'
+      },
+      {
+        title: 'Otros accesorios y consumibles',
+        description: 'Tarjetas de memoria, almacenamiento USB, pilas, fundas protectoras y accesorios indispensables para tu equipo.',
+        image: 'images/producto-otros.jpg',
+        icon: 'accessories'
+      }
+    ];
+
+    function renderCards(items, containerId, cardBgClass) {
+      const container = document.getElementById(containerId);
+      container.innerHTML = items.map(item => `
+        <article class="group ${cardBgClass} rounded-3xl border border-fotoman-border overflow-hidden shadow-card hover:shadow-editorial hover:border-fotoman-red/40 transition-all duration-300 flex flex-col">
+          <div class="aspect-[16/10] w-full bg-fotoman-stone relative overflow-hidden">
+            <img
+              src="${item.image}"
+              alt="${item.title} - FOTOMAN Elche"
+              class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+              onerror="renderImageFallback(this, '${item.title}', '${item.image}', '${item.icon}')"
+            />
+          </div>
+          <div class="p-6 sm:p-7 flex-1 flex flex-col">
+            <div class="flex items-center gap-3.5 mb-3">
+              <div class="w-10 h-10 rounded-xl bg-fotoman-redSoft text-fotoman-red flex items-center justify-center shrink-0 transition-colors duration-300 group-hover:bg-fotoman-red group-hover:text-white">
+                ${svgIcons[item.icon]}
+              </div>
+              <h3 class="font-serif text-2xl font-semibold text-fotoman-ink group-hover:text-fotoman-red transition-colors leading-tight">
+                ${item.title}
+              </h3>
+            </div>
+            <p class="text-sm text-fotoman-muted leading-relaxed">
+              ${item.description}
+            </p>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('current-year').textContent = new Date().getFullYear();
+
+      // Renderizar una única vez cada sección
+      renderCards(services, 'services-grid', 'bg-fotoman-ivory');
+      renderCards(products, 'products-grid', 'bg-white');
+
+      // Menú móvil
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const iconOpen = document.getElementById('menu-icon-open');
+      const iconClose = document.getElementById('menu-icon-close');
+
+      mobileBtn.addEventListener('click', () => {
+        const isHidden = mobileMenu.classList.contains('hidden');
+        mobileMenu.classList.toggle('hidden');
+        iconOpen.classList.toggle('hidden', !isHidden);
+        iconClose.classList.toggle('hidden', isHidden);
+      });
+
+      document.querySelectorAll('.mobile-nav-link').forEach(link => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.add('hidden');
+          iconOpen.classList.remove('hidden');
+          iconClose.classList.add('hidden');
+        });
+      });
+
+      // Formulario de contacto
+      const contactForm = document.getElementById('contact-form');
+      const feedback = document.getElementById('form-feedback');
+
+      contactForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const nombre = document.getElementById('nombre').value.trim();
+        const contacto = document.getElementById('contacto').value.trim();
+        const mensaje = document.getElementById('mensaje').value.trim();
+
+        if (!nombre || !contacto || !mensaje) {
+          feedback.className = 'rounded-2xl p-4 text-sm bg-fotoman-redSoft text-fotoman-red border border-fotoman-red/30 block';
+          feedback.textContent = 'Por favor, rellena tu nombre, teléfono o email y tu consulta.';
+          return;
+        }
+
+        feedback.className = 'rounded-2xl p-4 text-sm bg-emerald-50 text-emerald-900 border border-emerald-200 block';
+        feedback.innerHTML = `<strong>¡Gracias, ${nombre}!</strong> Hemos recibido tu consulta. Te responderemos muy pronto desde FOTOMAN Elche.`;
+        contactForm.reset();
+      });
+
+      // Animaciones de entrada suaves
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+
+      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    });
+  </script>
+</body>
+</html>
